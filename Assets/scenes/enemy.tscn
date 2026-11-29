@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dvs0t57ej7u14" path="res://Assets/Scripts/enemy.gd" id="1_c5avr"]
 [ext_resource type="PackedScene" uid="uid://cabtpgh0id7iw" path="res://Assets/Sprites/player/Models/GLB format/character-alien.glb" id="2_laudv"]
+[ext_resource type="Script" uid="uid://5ku5cxwh83j0" path="res://Assets/Scripts/health_bar.gd" id="3_laudv"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4kxuq"]
 radius = 0.25195313
@@ -9,6 +10,20 @@ height = 1.8
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_mti6b"]
 radius = 10.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_62yky"]
+albedo_color = Color(0.5019608, 0.019607844, 0.019607844, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4kxuq"]
+material = SubResource("StandardMaterial3D_62yky")
+size = Vector3(1.2, 0.12, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mm1bc"]
+albedo_color = Color(0.17444904, 0.6298323, 0.10439015, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mti6b"]
+material = SubResource("StandardMaterial3D_mm1bc")
+size = Vector3(1.2, 0.12, 0.04)
 
 [node name="Enemy" type="Node3D" unique_id=1336836605 groups=["enemies"]]
 
@@ -34,5 +49,16 @@ shape = SubResource("CapsuleShape3D_4kxuq")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Enemy/DetectionArea" unique_id=1045361571]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("SphereShape3D_mti6b")
+
+[node name="HealthBar" type="Node3D" parent="Enemy" unique_id=424647279]
+script = ExtResource("3_laudv")
+
+[node name="Background" type="MeshInstance3D" parent="Enemy/HealthBar" unique_id=215716543]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+mesh = SubResource("BoxMesh_4kxuq")
+
+[node name="Fill" type="MeshInstance3D" parent="Enemy/HealthBar" unique_id=92878139]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, -0.03)
+mesh = SubResource("BoxMesh_mti6b")
 
 [editable path="Enemy/Visuals/character-alien2"]

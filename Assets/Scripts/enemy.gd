@@ -10,6 +10,7 @@ extends CharacterBody3D
 @export var attack_cooldown: float = 1.5
 
 @onready var detection_area: Area3D = $DetectionArea
+@onready var health_fill: MeshInstance3D = $HealthBar/Fill
 
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var player: CharacterBody3D = null
@@ -109,6 +110,7 @@ func take_damage(amount: float) -> void:
 	
 	current_health -= amount
 	current_health = max(current_health, 0.0)
+	update_health_bar()
 	print("enemy health: ", current_health)
 	
 	if current_health <= 0:
@@ -158,3 +160,7 @@ func _on_animation_finished(animation_name: StringName) -> void:
 	if animation_name == "attack-melee-right":
 		is_attacking = false
 		
+func update_health_bar() -> void:
+	var health_ratio: float = current_health / max_health
+	health_fill.scale.x = health_ratio
+	health_fill.position.x = -0.6 * (1.0 - health_ratio)
