@@ -4,11 +4,13 @@ extends CharacterBody3D
 @export var rotation_speed: float = 10.0
 @export var max_health: float = 100.0
 
+
 @onready var visuals: Node3D = $visuals
 @onready var camera: Camera3D = $CameraPivot/SpringArm3D/Camera3D
 @onready var interaction_area: Area3D = $InteractionArea
 @onready var animation_player: AnimationPlayer = $"visuals/character-male-a2/AnimationPlayer"
 @onready var attack_area: Area3D = $AttackArea
+@onready var fill: ColorRect = $"../HUD2/PlayerHealth/Fill"
 
 var nearby_objects: Array[Node3D] = []
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
@@ -23,6 +25,7 @@ signal inventory_changed(wood_count: int)
 
 func _ready() -> void:
 	current_health = max_health
+	update_health_bar()
 	interaction_area.area_entered.connect(_on_area_entered)
 	interaction_area.area_exited.connect(_on_area_exited)
 	animation_player.animation_finished.connect(_on_animation_finished)
@@ -159,8 +162,13 @@ func update_animation() -> void:
 func take_damage(amount: float) -> void:
 	current_health -= amount
 	current_health = max(current_health, 0.0)
+	update_health_bar()
 	
 	print("Player health:", current_health)
 	
 	if current_health <= 0:
 		print("player defeated!!")
+
+func update_health_bar() -> void:
+	var health_ratio: float = current_health / max_health
+	fill.size.x = 220.0 * health_ratio

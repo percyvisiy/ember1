@@ -34,6 +34,8 @@ sky = SubResource("Sky_mm1bc")
 ambient_light_source = 3
 ambient_light_energy = 0.7
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_4kxuq"]
+
 [node name="Game" type="Node3D" unique_id=845903344]
 script = ExtResource("1_t7i2e")
 
@@ -329,3 +331,26 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 3)
 
 [node name="Enemy" parent="." unique_id=1336836605 instance=ExtResource("8_18fif")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 5)
+
+[node name="HUD2" type="CanvasLayer" parent="." unique_id=1437588490]
+
+[node name="PlayerHealth" type="Control" parent="HUD2" unique_id=232217244]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 25.0
+offset_top = 25.0
+offset_right = 245.0
+offset_bottom = 35.0
+
+[node name="Background" type="ColorRect" parent="HUD2/PlayerHealth" unique_id=1014040830]
+material = SubResource("CanvasItemMaterial_4kxuq")
+layout_mode = 0
+offset_right = 220.0
+offset_bottom = 10.0
+color = Color(0.5882353, 0.007843138, 0.007843138, 1)
+
+[node name="Fill" type="ColorRect" parent="HUD2/PlayerHealth" unique_id=179307105]
+layout_mode = 0
+offset_right = 220.0
+offset_bottom = 10.0
+color = Color(0.2, 0.50980395, 0.12156863, 1)
