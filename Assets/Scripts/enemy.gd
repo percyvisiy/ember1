@@ -13,10 +13,11 @@ extends CharacterBody3D
 
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var player: CharacterBody3D = null
-var current_health: float = 50.0
+var current_health: float = 0.0
 var attack_timer: float = 0.0
 var is_attacking: bool = false
 var attack_animation_timer: float = 0.0
+var is_dead: bool = false
 
 
 func _ready() -> void:
@@ -43,6 +44,8 @@ func _on_body_exited(body: Node3D) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if is_dead:
+		return
 	if not is_on_floor():
 		velocity.y -= gravity * delta
 	else:
@@ -101,14 +104,33 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 func take_damage(amount: float) -> void:
+	if is_dead:
+		return
+	
 	current_health -= amount
+	current_health = max(current_health, 0.0)
 	print("enemy health: ", current_health)
 	
 	if current_health <= 0:
 		die()
 		
 func die() -> void:
+	if is_dead:
+		return
+	
+	is_dead = true
+	player = null
+	velocity = Vector3.ZERO
+	
+	detection_area.set_deferred("monitoring", false)
+	set_deferred("collision_layer", 0)
+	set_deferred("collision_mask", 0)
 	print("enemy defeated")
+	
+	if animation_player and animation_player.has_animation("die"):
+		animation_player.play("die")
+		await animation_player.animation_finished
+		
 	queue_free()
 	
 func attack() -> void:

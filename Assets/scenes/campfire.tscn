@@ -63,3 +63,5 @@ draw_pass_1 = SubResource("QuadMesh_mm1bc")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1058134848]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3955078, 0)
 shape = SubResource("CylinderShape3D_4kxuq")
+
+[editable path="visuals/campfire-pit2"]

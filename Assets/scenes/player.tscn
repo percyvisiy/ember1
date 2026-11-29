@@ -11,6 +11,9 @@ height = 1.0221252
 [sub_resource type="SphereShape3D" id="SphereShape3D_4kxuq"]
 radius = 2.5
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_mti6b"]
+radius = 1.2
+
 [node name="player" type="CharacterBody3D" unique_id=1571294799]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 script = ExtResource("1_50d87")
@@ -22,6 +25,15 @@ shape = SubResource("CapsuleShape3D_4kxuq")
 [node name="visuals" type="Node3D" parent="." unique_id=2078469575]
 
 [node name="character-male-a2" parent="visuals" unique_id=1516727179 instance=ExtResource("2_wyb7m")]
+
+[node name="Skeleton3D" parent="visuals/character-male-a2/character-male-a" parent_id_path=PackedInt32Array(1516727179, 1872501625) index="0" unique_id=2086880714]
+bones/0/position = Vector3(0, 0, 0.0036094803)
+bones/1/rotation = Quaternion(-0.009533174, 0, 0, 0.99995464)
+bones/2/rotation = Quaternion(-0.16739349, 0, 0, 0.98589027)
+bones/3/rotation = Quaternion(-0.074464336, 0, 0, 0.99722373)
+bones/4/rotation = Quaternion(0.031394314, -0.023811057, -0.2540294, 0.9663936)
+bones/5/rotation = Quaternion(-0.7673609, 0.5404665, 0.034225535, 0.3433393)
+bones/6/rotation = Quaternion(0.074464336, 0, 0, 0.99722373)
 
 [node name="CameraPivot" type="Node3D" parent="." unique_id=1344520352]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
@@ -40,3 +52,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea" unique_id=906185808]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
 shape = SubResource("SphereShape3D_4kxuq")
+
+[node name="AttackArea" type="Area3D" parent="." unique_id=1957016246]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -1.2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AttackArea" unique_id=462607029]
+shape = SubResource("SphereShape3D_mti6b")
+
+[editable path="visuals/character-male-a2"]

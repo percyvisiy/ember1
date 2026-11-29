@@ -10,9 +10,9 @@ height = 1.8
 [sub_resource type="SphereShape3D" id="SphereShape3D_mti6b"]
 radius = 10.0
 
-[node name="Enemy" type="Node3D" unique_id=1336836605]
+[node name="Enemy" type="Node3D" unique_id=1336836605 groups=["enemies"]]
 
-[node name="Enemy" type="CharacterBody3D" parent="." unique_id=1062405977 node_paths=PackedStringArray("animation_player")]
+[node name="Enemy" type="CharacterBody3D" parent="." unique_id=1062405977 node_paths=PackedStringArray("animation_player") groups=["enemies"]]
 script = ExtResource("1_c5avr")
 animation_player = NodePath("Visuals/character-alien2/AnimationPlayer")
 
