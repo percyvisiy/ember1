@@ -2,6 +2,7 @@ extends CharacterBody3D
 
 @export var speed: float = 5.0
 @export var rotation_speed: float = 10.0
+@export var max_health: float = 100.0
 
 @onready var visuals: Node3D = $visuals
 @onready var camera: Camera3D = $CameraPivot/SpringArm3D/Camera3D
@@ -11,13 +12,15 @@ extends CharacterBody3D
 var nearby_objects: Array[Node3D] = []
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var wood_count: int = 0
+var current_health: float
 signal inventory_changed(wood_count: int)
 
 func _ready() -> void:
+	current_health = max_health
 	interaction_area.area_entered.connect(_on_area_entered)
 	interaction_area.area_exited.connect(_on_area_exited)
 	print("PLAYER INTERACTION READY")
-
+	
 func _physics_process(delta: float) -> void:
 	#get player input
 	var input_dir := Input.get_vector(
@@ -105,3 +108,12 @@ func update_animation() -> void:
 		animation_player.play("walk")
 	else:
 			animation_player.play("idle")
+			
+func take_damage(amount: float) -> void:
+	current_health -= amount
+	current_health = max(current_health, 0.0)
+	
+	print("Player health:", current_health)
+	
+	if current_health <= 0:
+		print("player defeated!!")

@@ -12,13 +12,18 @@ radius = 10.0
 
 [node name="Enemy" type="Node3D" unique_id=1336836605]
 
-[node name="Enemy" type="CharacterBody3D" parent="." unique_id=1062405977]
+[node name="Enemy" type="CharacterBody3D" parent="." unique_id=1062405977 node_paths=PackedStringArray("animation_player")]
 script = ExtResource("1_c5avr")
+animation_player = NodePath("Visuals/character-alien2/AnimationPlayer")
 
 [node name="Visuals" type="Node3D" parent="Enemy" unique_id=896142760]
 
 [node name="character-alien2" parent="Enemy/Visuals" unique_id=1728108052 instance=ExtResource("2_laudv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Skeleton3D" parent="Enemy/Visuals/character-alien2/character-alien" parent_id_path=PackedInt32Array(1728108052, 1226874325) index="0" unique_id=637207345]
+bones/4/rotation = Quaternion(0, 0, -0.38268346, 0.9238795)
+bones/5/rotation = Quaternion(0, 0, 0.3826835, 0.92387956)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Enemy" unique_id=2052543900]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
@@ -29,3 +34,5 @@ shape = SubResource("CapsuleShape3D_4kxuq")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Enemy/DetectionArea" unique_id=1045361571]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("SphereShape3D_mti6b")
+
+[editable path="Enemy/Visuals/character-alien2"]
